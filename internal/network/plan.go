@@ -36,8 +36,8 @@ func Plan(in Input) (*PlanResult, error) {
 	if err != nil {
 		return nil, err
 	}
-	proj := ForwardPass(g)
 	g.activities = in.Activities
+	proj := ForwardPass(g)
 	BackwardPass(g, proj)
 	schedule := ExtractCriticalPath(g, proj)
 	nodes := []*Node{}

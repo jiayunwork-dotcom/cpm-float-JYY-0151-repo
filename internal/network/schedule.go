@@ -20,7 +20,7 @@ func ForwardPass(g *Graph) float64 {
 			}
 		}
 		n.ES = es
-		n.EF = es + g.activityDuration(id)
+		n.EF = es + durationOf(g, id)
 	}
 	return g.Nodes[g.Sink].EF
 }
